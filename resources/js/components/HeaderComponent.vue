@@ -4,7 +4,8 @@
             <nav class="navbar navbar-expand-lg navbar-light bg-light">
                 <div class="container">
                     <router-link :to="'/'" class="navbar-brand">
-                        <img src='https://admin.mrfurnitureusa.com/assets/images/mrfurniturelogo.png' alt="" width="120" />
+                        <img src='https://admin.mrfurnitureusa.com/assets/images/mrfurniturelogo.png' alt=""
+                            width="120" />
                     </router-link>
                     <form class="col-md-7 mx-auto col-6 py-1" @submit.prevent="navigateToSearch">
                         <div class="input-group mx-auto" style="outline: 1px solid #812337; border-radius: 4px">
@@ -122,25 +123,30 @@
             </nav>
         </header>
         <div class="w-100 py-3 border-bottom " style="margin-left: -18px;">
-    <div class="d-flex scroll w-100 text-nowrap container justify-content-start" style="overflow-x: auto;">
-        <div class="py-2 mx-4" style="color: #4d4d4d" v-for="category in filteredCategories" :key="category.id"
-            @click="showSubCategories(category.id, category.cat_name)">
-            <b style="cursor: pointer;">{{ category.cat_name }}</b>
-        </div>
+            <div class="d-flex scroll w-100 text-nowrap container justify-content-start" style="overflow-x: auto;">
+                <div class="py-2 mx-4" style="color: #4d4d4d" v-for="category in filteredCategories" :key="category.id"
+                    @click="showSubCategories(category.id, category.cat_name)">
+                    <b style="cursor: pointer;">{{ category.cat_name }}</b>
+                </div>
                 <div style="text-decoration: none; color: #4d4d4d;">
                     <div class="p-2 ">
-                        <button class="batn" style="cursor: pointer; margin-left: 172%;" @click="$router.push('/clearance-center')"><img
-                    src="https://admin.mrfurnitureusa.com/assets/images/cls.png"
-                    alt=""
-                    width="20"
-                    class=""
-                   />CLEARANCE CENTER</button>
+                        <button class="batn2" style="cursor: pointer; z-index: 100;" @click="handleAIFurnitureClick">
+                            <img src="/assets/images/main.png" alt="" width="20" /> AI FURNITURE
+                        </button>
+
+
 
                     </div>
                 </div>
+                <div style="text-decoration: none; color: #4d4d4d;">
+                    <div class="p-2 ">
+                        <button class="batn" style="cursor: pointer; margin-left: 85%;"
+                            @click="$router.push('/clearance-center')"><img
+                                src="https://admin.mrfurnitureusa.com/assets/images/cls.png" alt="" width="20"
+                                class="" />CLEARANCE CENTER</button>
 
-
-
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -154,8 +160,12 @@
                     <form>
                         <div class="modal-body col-12 mx-auto text-center">
                             <h2 class="modal-title pb-1" id="loginModalLabel" v-if="loginMode"><b>Login</b></h2>
-                            <h3 class="modal-title pb-1" id="loginModalLabel" v-if="forgotPasswordMode"><b>Forget Password</b></h3>
-                            <h3 class="modal-title pb-1" id="loginModalLabel" v-if="!loginMode & !forgotPasswordMode"><b>Sign up</b></h3>
+                            <h3 class="modal-title pb-1" id="loginModalLabel" v-if="forgotPasswordMode"><b>Forget
+                                    Password</b>
+                            </h3>
+                            <h3 class="modal-title pb-1" id="loginModalLabel" v-if="!loginMode & !forgotPasswordMode">
+                                <b>Sign
+                                    up</b></h3>
                             <span>Sign in to MR. Furniture USA or
                                 <a @click="toggleMode" class="customcolor" style="cursor: pointer"><u>{{ loginMode ?
                                     "create an account" : "login" }}</u></a></span>
@@ -301,8 +311,8 @@
                                     </form>
 
                                 </div>
-                                </div>
-                                <!-- <div class="row my-2">
+                            </div>
+                            <!-- <div class="row my-2">
                 <div class="col">
                   <hr />
                 </div>
@@ -311,8 +321,8 @@
                   <hr />
                 </div>
               </div> -->
-                                <!-- Social login buttons -->
-                                <!-- <div class="social-login-buttons">
+                            <!-- Social login buttons -->
+                            <!-- <div class="social-login-buttons">
                 <button
                   href="#"
                   class="border w-100 d-flex align-items-center justify-content-start"
@@ -357,8 +367,8 @@
                   >
                 </button>
               </div> -->
-                                <!-- Check box -->
-                                <!-- <div class="my-2 d-flex justify-content-center align-items-center" id="checkBoxContainer">
+                            <!-- Check box -->
+                            <!-- <div class="my-2 d-flex justify-content-center align-items-center" id="checkBoxContainer">
                                 <input type="checkbox" class="form-check-input me-2" id="checkBox" />
                                 <label class="form-check-label mt-1" for="  <div class="w-100 py-3 border-bottom">
         <div class="d-flex scroll w-100 text-nowrap container justify-content-around" style="overflow-x: auto;">
@@ -375,7 +385,7 @@
                                 <span>Unchecked to protect your account.</span><br />
                                 <a href="#" class="customcolor"><u>Learn more</u></a>
                             </div> -->
-                            </div>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -384,13 +394,12 @@
 </template>
 <script>
 
-// import { initializeApp } from "firebase/app";
-// import { getAuth, signInWithEmailAndPassword, signOut } from "firebase/auth";
-// import { auth } from "./firebaseConfig";
+
 import axios from "axios";
 import { toast } from "vue3-toastify";
 import "vue3-toastify/dist/index.css";
 import { mapState } from "vuex";
+
 export default {
     // props: ['categories'],
     computed: {
@@ -459,6 +468,22 @@ export default {
     },
 
     methods: {
+        handleAIFurnitureClick() {
+            if (this.loggedIn) {
+                this.$router.push('/ai');
+            } else {
+                const loginModal = document.getElementById('loginModal');
+                if (loginModal) {
+                    loginModal.classList.add('show'); // Add the 'show' class
+                    loginModal.style.display = 'block'; // Display the modal
+                    document.body.classList.add('modal-open'); // Prevent background scrolling
+                    const backdrop = document.createElement('div'); // Add backdrop
+                    backdrop.className = 'modal-backdrop fade show';
+                    backdrop.id = 'modal-backdrop';
+                    document.body.appendChild(backdrop);
+                }
+            }
+        },
         toggleCollapes() {
             this.isCollapsed = !this.isCollapsed;
         },
@@ -495,19 +520,6 @@ export default {
                 .replace(/^-+|-+$/g, "");
         },
 
-        // initializeFirebase() {
-        //   const firebaseConfig = {
-        //     apiKey: "AIzaSyCFE4UcURaNzkr-hEDx9Iu0OJq0zKRg5A0",
-        //     authDomain: "mrfurnitureproject.firebaseapp.com",
-        //     projectId: "mrfurnitureproject",
-        //     storageBucket: "mrfurnitureproject.appspot.com",
-        //     messagingSenderId: "845043742167",
-        //     appId: "1:845043742167:web:a7ff9142afb5b45be44792",
-        //     measurementId: "G-6GD8KPF6X8",
-        //   };
-
-        //   firebase.initializeApp(firebaseConfig);
-        // },
 
         calculateSubTotal() {
             return this.cart.reduce(
@@ -533,23 +545,23 @@ export default {
             this.loginMode = false;
         },
         sendForgotPasswordCode() {
-    this.loading = true;
-    axios.post('https://admin.mrfurnitureusa.com/api/forgot-password', { email: this.email })
-        .then(response => {
-            this.loading = false;
-            toast.success("Code sent to your email. Kindly check it.");
-            this.forgotPasswordCodeSent = true;
-        })
-        .catch(error => {
-            this.loading = false;
-            if (error.response && error.response.status === 404) {
-                toast.error("User not registered. Please check your email.");
-            } else {
-                toast.error("An error occurred. Please try again.");
-                console.error(error);
-            }
-        });
-},
+            this.loading = true;
+            axios.post('https://admin.mrfurnitureusa.com/api/forgot-password', { email: this.email })
+                .then(response => {
+                    this.loading = false;
+                    toast.success("Code sent to your email. Kindly check it.");
+                    this.forgotPasswordCodeSent = true;
+                })
+                .catch(error => {
+                    this.loading = false;
+                    if (error.response && error.response.status === 404) {
+                        toast.error("User not registered. Please check your email.");
+                    } else {
+                        toast.error("An error occurred. Please try again.");
+                        console.error(error);
+                    }
+                });
+        },
 
         verifyForgotPasswordCode() {
             this.loading = true;
@@ -594,103 +606,7 @@ export default {
             this.newPassword = "";
             this.email = "";
         },
-        // signIn() {
-        //   const auth = getAuth();
 
-        //   signInWithEmailAndPassword(auth, this.email, this.password)
-        //     .then((userCredential) => {
-        //       const user = userCredential.user;
-        //       const token = userCredential.user.accessToken;
-        //       toast.success("You are successfully logged in.");
-        //       window.location.reload();
-        //     })
-        //     .catch((error) => {
-        //       toast.error("Invalid Credential. Please try again!", error);
-        //     });
-        // },
-        // sendCode() {
-        //   this.errorMessage = "";
-
-        //   // Check if phoneNumber is a valid string
-        //   if (typeof this.phoneNumber !== "string" || this.phoneNumber.trim() === "") {
-        //     this.errorMessage = "Please enter a valid phone number.";
-        //     $("#error").text(this.errorMessage);
-        //     $("#error").show();
-        //     return; // Exit the function early if phoneNumber is invalid
-        //   }
-        //   const appVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container");
-        //   firebase
-        //     .auth()
-        //     .signInWithPhoneNumber(this.phoneNumber.trim(), appVerifier)
-        //     .then((confirmationResult) => {
-        //       this.confirmationResult = confirmationResult;
-        //       toast.success("Code Sent Successfully.");
-        //       // $("#sentMessage").text("Message Sent Successfully!");
-        //       // $("#sentMessage").show();
-        //     })
-        //     .catch((error) => {
-        //       this.errorMessage = error.message;
-        //       if (!this.confirmationResult) {
-        //         toast.error("Something went wrong");
-        //         console.log(this.confirmationResult);
-        //       }
-        //       // $("#error").text(this.errorMessage);
-        //       // $("#error").show();
-        //     });
-        //   m;
-        // },
-        // verifyCode() {
-        //   this.errorMessage = "";
-        //   const code = this.verificationCode;
-
-        //   if (!code) {
-        //     this.errorMessage = "Please enter the verification code.";
-        //     toast.warning("Please resend code!");
-        //     // $("#error").text(this.errorMessage);
-        //     // $("#error").show();
-        //     return;
-        //   }
-        //   this.confirmationResult
-        //     .confirm(code)
-        //     .then((result) => {
-        //       const user = result.user;
-        //       toast.success("Your verification has been Successfull.");
-        //       window.location.reload();
-        //       // $("#successMessage").tex  t("Your Verification has been Successful!");
-        //       // $("#successMessage").show();
-        //     })
-        //     .catch((error) => {
-        //       this.errorMessage = error.message;
-        //       toast.error("Something went wrong.");
-        //       // $("#error").text(this.errorMessage);
-        //       // $("#error").show();
-        //     });
-        // },
-        // logout() {
-        //   const auth = getAuth();
-        //   signOut(auth)
-        //     .then(() => {
-        //       localStorage.removeItem("token");
-        //       localStorage.removeItem("user");
-        //       this.loggedIn = false;
-        //       toast.success("You are logged out.");
-        //       window.location.reload();
-        //     })
-        //     .catch((error) => {
-        //       console.error("Error siging out:", error);
-        //     });
-        // },
-        // checkLocalStorage() {
-        //   const storedToken = localStorage.getItem("token");
-        //   const storedUser = localStorage.getItem("user");
-        //   if (storedToken && storedUser) {
-        //     console.log("Token:", "Token stored successfully in localStorage.");
-        //     console.log("user:", "User data stored successfully in localStorage.");
-        //     this.loggedIn = true;
-        //   } else {
-        //     console.log("Token And User data not stored in localStorage.");
-        //   }
-        // },
 
         async login() {
             this.loading = true;
@@ -816,56 +732,7 @@ export default {
             }
         },
 
-        // async signup() {
-        //   try {
-        //     const response = await axios.post("/api/register", {
-        //       first_name: this.firstName,
-        //       last_name: this.lastName,
-        //       email: this.email,
-        //       password: this.password,
-        //     });
-        //     console.log("Registered User", response);
-        //     toast.success("Registered Successfully");
-        //     localStorage.setItem("authToken", response.data.token);
-        //     localStorage.setItem("user", JSON.stringify(response.data.user));
-        //     this.loggedIn = true;
-        //     window.location.reload();
-        //   } catch (error) {
-        //     let errorMessage =
-        //       error.response && error.response.data && error.response.data.errors
-        //         ? Object.values(error.response.data.errors).flat().join(" ")
-        //         : error.message;
-        //     toast.error("Registration Failed: " + errorMessage);
-        //   }
-        // },
-        // async logout() {
-        //   try {
-        //     const token = localStorage.getItem("authToken");
-        //     if (!token) {
-        //       toast.error("You are not authenticated.");
-        //       return;
-        //     }
-        //     await axios.post(
-        //       "/api/logout",
-        //       {},
-        //       {
-        //         headers: {
-        //           Authorization: `Bearer ${token}`,
-        //         },
-        //       }
-        //     );
-        //     localStorage.removeItem("authToken");
-        //     localStorage.removeItem("user");
-        //     toast.success("Logged Out Successfully");
-        //     this.loggedIn = false;
-        //   } catch (error) {
-        //     let errorMessage =
-        //       error.response && error.response.data && error.response.data.message
-        //         ? error.response.data.message
-        //         : error.message;
-        //     toast.error("Log out Failed" + errorMessage);
-        //   }
-        // },
+
     },
 };
 </script>
@@ -947,6 +814,16 @@ export default {
     margin-top: -10px;
     border-radius: 5px;
     border: 2px solid green;
+    font-weight: 600;
+}
+
+.batn2 {
+    height: 40px;
+    background-color: #1F2D61;
+    color: white;
+    margin-top: -10px;
+    border-radius: 5px;
+    border: 2px solid #1F2D61;
     font-weight: 600;
 }
 
